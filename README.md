@@ -4,7 +4,8 @@
 
 ## التحميل
 
-- **أحدث إصدار (APK):** https://github.com/elmoshaf/elmoshaf.github.io/releases/latest
+- **تحميل مباشر (لينك ثابت):** https://github.com/elmoshaf/elmoshaf.github.io/releases/latest/download/elmoshaf.apk
+- صفحة الإصدارات: https://github.com/elmoshaf/elmoshaf.github.io/releases/latest
 - نسخة GitHub Pages (لينك قصير): https://elmoshaf.github.io
 - نسخة المتصفح من غير تثبيت: https://elmoshaf.surge.sh
 - صفحة التثبيت خطوة بخطوة: https://elmoshaf.surge.sh/install/
