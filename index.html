@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F4EA">
+<title>صدقة جارية</title>
+<meta name="description" content="المصحف الشريف بالنص العثماني، أحد عشر قارئًا، أذكار وأدعية، مواقيت الصلاة والقبلة.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+<link rel="shortcut icon" href="./icons/favicon.ico">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صدقة جارية">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="./fonts/plex-400-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.155.css">
+<style>
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 85% at 50% 6%,#12604A 0%,#0A4A37 44%,#06322A 100%);
+  opacity:1;transition:opacity .44s cubic-bezier(.22,.61,.36,1),transform .44s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#splash .sp-in{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 24px}
+#splash .sp-halo{position:absolute;top:-58px;width:268px;height:268px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,190,137,.18),rgba(217,190,137,0) 66%)}
+#splash .sp-ico{position:relative;width:104px;height:104px;display:block;
+  filter:drop-shadow(0 16px 28px rgba(0,0,0,.46));animation:spBreath 2.6s ease-in-out infinite}
+#splash .sp-name{position:relative;margin-top:22px;font-family:'Amiri','Plex',serif;font-weight:700;font-size:32px;line-height:1.4;
+  background:linear-gradient(180deg,#F6E8C8 0%,#E0C48C 46%,#AE8339 100%);-webkit-background-clip:text;background-clip:text;
+  color:transparent;letter-spacing:.5px;filter:drop-shadow(0 2px 7px rgba(0,0,0,.3))}
+#splash .sp-line{position:relative;margin-top:20px;width:112px;height:2px;border-radius:2px;
+  background:rgba(217,190,137,.2);overflow:hidden}
+#splash .sp-line i{position:absolute;top:0;bottom:0;left:-46%;width:46%;border-radius:2px;
+  background:linear-gradient(90deg,rgba(217,190,137,0),#F6E8C8 45%,#D9BE89 72%,rgba(217,190,137,0));
+  animation:spRun 1.3s cubic-bezier(.5,.05,.5,.95) infinite}
+@keyframes spRun{0%{left:-46%}100%{left:100%}}
+@keyframes spBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.028)}}
+@media (prefers-reduced-motion:reduce){#splash .sp-ico{animation:none}#splash .sp-line i{animation:none;left:0;width:100%;opacity:.75}}
+</style>
+<script>
+(function(){
+  var t0=Date.now(),MIN=1200,MAX=3000,cbs=[],done=false;
+  window.__splashEnd=function(cb){ if(done){try{cb();}catch(e){} return;} cbs.push(cb); };
+  function finish(){
+    if(done) return; done=true; window.__splashFinished=true;
+    var s=document.getElementById('splash');
+    if(s){ s.classList.add('out'); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },520); }
+    var list=cbs; cbs=[];
+    list.forEach(function(f){ try{f();}catch(e){} });
+  }
+  var hard=setTimeout(finish,MAX);
+  window.__splashReady=function(){
+    if(done) return;
+    var left=MIN-(Date.now()-t0);
+    clearTimeout(hard);
+    if(left>0) setTimeout(finish,left); else finish();
+  };
+})();
+</script>
+</head>
+<body data-tab="moshaf">
+
+<div id="splash" aria-hidden="true">
+  <div class="sp-in">
+    <span class="sp-halo"></span>
+    <img class="sp-ico" src="./icons/icon-192.png" alt="" width="104" height="104">
+    <b class="sp-name">صدقة جارية</b>
+    <span class="sp-line"><i></i></span>
+  </div>
+</div>
+
+<header id="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="فهرس السور">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M5 20v-9a7 7 0 0 1 14 0v9"/><path d="M9.6 20v-8.6a2.4 2.4 0 0 1 4.8 0V20"/><path d="M3.5 20h17"/></svg>
+    </span>
+    <span class="brand-txt">
+      <b id="topTitle">صدقة جارية</b>
+      <em id="topSub">النص العثماني</em>
+    </span>
+  </div>
+  <div class="top-actions">
+    <button id="searchBtn" class="icon-btn" hidden aria-label="بحث في السور">
+      <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+    </button>
+    <button id="installBtn" class="icon-btn" hidden aria-label="تثبيت">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+    </button>
+    <button id="themeBtn" class="icon-btn" aria-label="تبديل الوضع">
+      <svg viewBox="0 0 24 24" class="ic ic-moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg viewBox="0 0 24 24" class="ic ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ==================== الرئيسية ==================== -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+  <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE08F"/><stop offset="1" stop-color="#D99A2E"/></linearGradient>
+  <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE3BE"/><stop offset="1" stop-color="#1E8F63"/></linearGradient>
+  <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B77E"/><stop offset="1" stop-color="#C05C3A"/></linearGradient>
+  <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC6F0"/><stop offset="1" stop-color="#2B5C9E"/></linearGradient>
+</defs></svg>
+
+<main id="tabMoshaf" class="tab">
+  <div id="viewIndex">
+
+    <!-- كل القرّاء -->
+    <section class="recsec">
+      <div class="sec-head">
+        <h2>القرّاء</h2>
+        <button class="sec-link" data-svc="reciters">كل القرّاء</button>
+      </div>
+      <div class="rec-grid-home" id="recStrip"></div>
+    </section>
+
+    <!-- كارت التحديث + دعوة الجروب -->
+    <section class="updsec" id="updCard" hidden>
+      <div class="upd-h"><span class="upd-dot"></span><b>فيه تحديث جديد</b></div>
+      <p class="upd-t" id="updText"></p>
+      <div class="upd-btns">
+        <a class="upd-go" id="updJoin" href="https://t.me/+Uvyw88ZmtQRjMWQ0" target="_blank" rel="noopener">انضم لجروب التحديثات</a>
+        <button class="upd-ok" id="updOk" type="button">تمام</button>
+      </div>
+    </section>
+
+    <!-- شبكة الخدمات -->
+    <section class="g8">
+      <button class="g8-i" data-g8="adhkar">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l1.9 5.5 5.5 1.9-5.5 1.9L12 18.4l-1.9-5.5L4.6 11l5.5-1.9z"/></svg></span>
+        <b>الأذكار</b>
+      </button>
+      <button class="g8-i" data-g8="surahs">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.1 7.8 4.6 4.8 4.6v12.8c3 0 5.6.5 7.2 2 1.6-1.5 4.2-2 7.2-2V4.6c-3 0-5.6.5-7.2 2z"/><path d="M12 6.6v12.8"/></svg></span>
+        <b>السور</b>
+      </button>
+      <button class="g8-i" data-g8="tasbih">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v4.8l3.2 1.9"/></svg></span>
+        <b>التسبيح</b>
+      </button>
+      <button class="g8-i" data-g8="calendar">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5.4" width="16" height="14.2" rx="2.4"/><path d="M4 10h16M8.4 3.6v3.4M15.6 3.6v3.4"/></svg></span>
+        <b>التقويم</b>
+      </button>
+      <button class="g8-i" data-g8="duas">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><path d="M7 21v-6.2M7 14.8V8.2a1.5 1.5 0 0 1 3 0v4.6M10 12.8V6.6a1.5 1.5 0 0 1 3 0v6.2M13 12.8V7.8a1.5 1.5 0 0 1 3 0V14M16 11.4a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2.4"/></svg></span>
+        <b>الأدعية</b>
+      </button>
+      <button class="g8-i" data-g8="names">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2v9.6M8.4 9.6h7.2M8.4 14.4h7.2"/></svg></span>
+        <b>الحسنى</b>
+      </button>
+      <button class="g8-i" data-g8="shahada">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><path d="M12 3.4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.1l5.4-.8z"/></svg></span>
+        <b>الشهادة</b>
+      </button>
+      <button class="g8-i" data-g8="tracker">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><rect x="4.4" y="4.4" width="15.2" height="15.2" rx="3"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></svg></span>
+        <b>المتعقب</b>
+      </button>
+      <button class="g8-i" data-g8="fasting">
+        <span class="g8-ic"><svg viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/><path d="M16.6 4.2v3.2M15 5.8h3.2"/></svg></span>
+        <b>صيام</b>
+      </button>
+    </section>
+
+    <button id="continueCard" class="resume" hidden>
+      <span class="resume-top">
+        <span class="kicker">آخر موضع قراءة</span>
+        <span class="resume-badge" id="continueBadge">—</span>
+      </span>
+      <span class="resume-main">
+        <span class="resume-sura" id="continueLabel">سورة الفاتحة</span>
+        <span class="resume-sub" id="continueSub">ابدأ من أول المصحف</span>
+      </span>
+      <span class="resume-cta">
+        استكمال القراءة
+        <svg viewBox="0 0 24 24" class="ic"><path d="M14 6l-6 6 6 6"/></svg>
+      </span>
+      <svg class="resume-orn" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="34"/><path d="M60 14v92M14 60h92"/></svg>
+    </button>
+
+    <section class="ayah-card" id="ayahCard" role="button" tabindex="0" aria-label="آية اليوم">
+      <svg class="ayah-orn" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l3.4 13.6L37 20l-13.6 3.4L20 37l-3.4-13.6L3 20l13.6-3.4z"/></svg>
+      <div class="ayah-k">آية اليوم</div>
+      <p class="ayah-text" id="ayahText">…</p>
+      <div class="ayah-foot">
+        <span class="ayah-ref" id="ayahRef">—</span>
+        <button class="ayah-listen" id="ayahListen">
+          <svg viewBox="0 0 24 24" class="ic ic-play"><path d="M8.5 5.6v12.8L19 12z"/></svg>
+          استمع
+        </button>
+      </div>
+    </section>
+
+    <!-- شريط التاريخ الهجري -->
+    <div class="hj" id="hjBar">
+      <button class="hj-nav" id="hjPrev" aria-label="اليوم السابق">
+        <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <div class="hj-mid">
+        <b id="hjDate">—</b>
+        <em id="hjSub">—</em>
+      </div>
+      <button class="hj-nav" id="hjNext" aria-label="اليوم التالي">
+        <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- مواقيت الصلاة -->
+    <section class="pray" id="homePrayerCard">
+      <div class="pray-head">
+        <span class="pray-place" id="homePrayerPlace">—</span>
+        <span class="pray-next"><i id="homePrayerNext">—</i><b id="homePrayerIn">—</b></span>
+        <b class="pray-clock" id="homePrayerTime">—</b>
+        <button class="pray-bell" id="homeNotif" aria-label="تنبيهات الصلاة">
+          <svg viewBox="0 0 24 24"><path d="M6.6 16.4V10a5.4 5.4 0 0 1 10.8 0v6.4l1.6 2H5z"/><path d="M10 20.4a2.2 2.2 0 0 0 4 0"/></svg>
+        </button>
+      </div>
+      <ul class="pray-list" id="homePrayerRow"></ul>
+    </section>
+
+    <a class="tgcard" id="tgCard" href="#" target="_blank" rel="noopener">
+      <span class="tg-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21.2 4.3 2.9 11.4c-1 .4-1 1.6.1 1.9l4.4 1.3 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.5 4.3 3.2c.8.6 1.9.2 2.1-.8l3-14.2c.2-1-.8-1.8-1.7-1.5z"/><path d="M8.6 14.2 17.4 7l-6.9 8.4-.3 3.1"/></svg>
+      </span>
+      <span class="tg-t">
+        <b>جروب التحديثات</b>
+        <em>كل جديد في التطبيق — انضم وتابع</em>
+      </span>
+      <svg class="ic tg-go" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+    </a>
+
+    <a class="appcard" href="./install/">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 4v10m0 0 4-4m-4 4-4-4"/><path d="M5 17v2.2c0 .99.81 1.8 1.8 1.8h10.4c.99 0 1.8-.81 1.8-1.8V17"/></svg>
+      <span class="appcard-t">
+        <b>نزّل التطبيق</b>
+        <em>نسخة أندرويد · ١٤ ميجا · ١.١١.١</em>
+      </span>
+      <span class="appcard-go">خطوات التثبيت</span>
+    </a>
+
+    <p class="footnote">خدمة العملاء · اقتراح أو مشكلة؟ <a href="#" id="supportLink">كلّمنا على جروب التحديثات</a></p>
+    <p class="footnote">النص: مصحف المدينة — رواية حفص عن عاصم · الصوت: islamic.network و quranicaudio.com</p>
+  </div>
+
+  <!-- ==================== فهرس السور ==================== -->
+  <div id="viewSurahs" hidden>
+    <div class="qtabs" id="surahTabs">
+      <button data-qtab="surah" class="on">السورة</button>
+      <button data-qtab="juz">الجزء</button>
+      <button data-qtab="fav">المفضلة</button>
+    </div>
+    <div class="search-wrap" id="surahSearchWrap" hidden>
+      <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+      <input id="search" type="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off" spellcheck="false">
+    </div>
+    <ul id="surahList" class="surah-list"></ul>
+  </div>
+
+  <!-- ==================== القرّاء ==================== -->
+  <div id="viewReciters" hidden>
+    <div class="pagebar">
+      <button id="recBack" class="nav-btn"><svg viewBox="0 0 24 24" class="ic"><path d="m14 6-6 6 6 6"/></svg><span>رجوع</span></button>
+      <div class="pinfo"><div class="ad-title">القرّاء</div><div class="ad-sub">أحد عشر قارئًا — المصحف كامل</div></div>
+      <span style="width:74px"></span>
+    </div>
+    <div id="reciterGrid" class="rec-grid"></div>
+  </div>
+
+  <div id="viewReciterDetail" hidden>
+    <div class="pagebar">
+      <button id="recDetailBack" class="nav-btn"><svg viewBox="0 0 24 24" class="ic"><path d="m14 6-6 6 6 6"/></svg><span>رجوع</span></button>
+      <div class="pinfo"><div id="rdName" class="ad-title">—</div><div class="ad-sub">١١٤ سورة</div></div>
+      <span style="width:74px"></span>
+    </div>
+    <div id="rdCover" class="rd-cover"></div>
+    <ul id="rdList" class="surah-list"></ul>
+  </div>
+
+  <!-- ==================== المصحف ==================== -->
+  <div id="viewReader" hidden>
+    <div class="rbar">
+      <button id="rdBack" class="rbar-btn" aria-label="رجوع">
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <span class="rbar-t" id="rdSurah">سورة الفاتحة</span>
+      <span class="rbar-sp"></span>
+    </div>
+    <div class="pager" id="pager">
+      <article id="mushaf" class="mushaf sheet"></article>
+      <button class="ptap ptap-r" id="tapPrev" aria-label="الصفحة السابقة">
+        <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <button class="ptap ptap-l" id="tapNext" aria-label="الصفحة التالية">
+        <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="pfoot"><span id="pageInfo">صفحة 1 من 604</span></div>
+  </div>
+</main>
+
+<!-- ==================== الأذكار ==================== -->
+<main id="tabAdhkar" class="tab" hidden>
+  <div id="adhkarHome">
+    <section class="hello">
+      <p class="hello-a">الأذكار والأدعية</p>
+      <p class="hello-b">من القرآن والسنة الصحيحة · بعدّاد لكل ذكر</p>
+    </section>
+    <div id="adhkarSections"></div>
+  </div>
+  <div id="adhkarView" hidden>
+    <div class="ad-head">
+      <button id="adBack" class="nav-btn">رجوع</button>
+      <div class="ad-title-wrap">
+        <div id="adTitle" class="ad-title"></div>
+        <div id="adSub" class="ad-sub"></div>
+      </div>
+      <button id="adReset" class="nav-btn">تصفير</button>
+    </div>
+    <div id="adItems"></div>
+  </div>
+</main>
+
+<!-- ==================== المواقيت ==================== -->
+<main id="tabPrayer" class="tab" hidden>
+  <div class="card prayer-card">
+    <div class="p-head">
+      <div>
+        <div id="pLoc" class="p-loc">جارٍ تحديد موقعك…</div>
+        <div id="pDate" class="p-date"></div>
+      </div>
+      <button id="locBtn" class="icon-btn" aria-label="تحديث الموقع">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+      </button>
+    </div>
+    <div class="p-next">
+      <div class="p-next-k">الصلاة القادمة</div>
+      <div id="pNextName" class="p-next-name">—</div>
+      <div id="pNextIn" class="p-next-in">—</div>
+    </div>
+    <ul id="pList" class="p-list"></ul>
+    <p class="p-note" id="pMethodNote"></p>
+    <p class="p-note geo" id="pGeoNote" hidden></p>
+  </div>
+
+  <div class="card">
+    <div class="psec-h">صوت الأذان</div>
+    <div id="adhanOnList" class="aon-list"></div>
+    <div class="row">
+      <span class="lbl">نغمة الأذان</span>
+      <button id="adhanPickBtn" class="pick-btn"><span id="adhanTrackName">اختر صوت الأذان</span><svg viewBox="0 0 24 24" class="ic"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+    <button id="tryAdhan" class="btn-gold">جرّب الأذان</button>
+    <div class="row">
+      <span class="lbl">إشعارات المواقيت</span>
+      <button id="notifBtn" class="switch" aria-pressed="false">مقفولة</button>
+    </div>
+    <section class="notifcard" id="notifCard" hidden>
+      <div class="nc-row">
+        <span class="nc-ic"><svg viewBox="0 0 24 24"><path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.6 18h14.8z"/><path d="M9.6 20.4a2.4 2.4 0 0 0 4.8 0"/></svg></span>
+        <div class="nc-txt"><b id="ncTitle">عشان تسمع الأذان في وقته</b><span id="ncMsg">محتاجين إذن الإشعارات — بنطلبه مرة واحدة بس.</span></div>
+      </div>
+      <button class="nc-go" id="notifAllow" type="button">اسمح بالإشعارات</button>
+    </section>
+    <p class="hint" id="adhanNote">الأذان بيشتغل والتطبيق مفتوح. الويب مش بيقدر يشغّل صوت والتطبيق مقفول خالص — ده محتاج نسخة الأندرويد.</p>
+  </div>
+
+  <details class="adv">
+    <summary>إعدادات متقدمة <em>المدينة · طريقة الحساب · تعديل الدقايق</em></summary>
+    <div class="adv-body">
+      <div class="row">
+        <span class="lbl">المدينة الحالية</span>
+        <strong id="cityNow" class="val">—</strong>
+      </div>
+      <div class="city-box">
+        <input id="citySearch" type="search" placeholder="ابحث عن مدينة…" autocomplete="off">
+        <button id="geoBtn" class="btn-ghost">حدد موقعي</button>
+      </div>
+      <div id="cityResults" class="city-res" hidden></div>
+      <div class="row">
+        <span class="lbl">طريقة الحساب</span>
+        <select id="methodSel"></select>
+      </div>
+      <p class="hint" id="methodAutoNote">بتتحدد تلقائي حسب بلدك. لو اخترت طريقة بنفسك مش هتتغيّر لوحدها تاني.</p>
+      <div class="psec-h">تعديل يدوي <em>± دقائق</em></div>
+      <div id="offList" class="off-list"></div>
+    </div>
+  </details>
+</main>
+
+<!-- ==================== القبلة ==================== -->
+<main id="tabQibla" class="tab" hidden>
+  <div class="qs" id="qsRoot" data-skin="gold">
+
+    <div class="qs-map" id="qsMap">
+      <button id="qsZoom" class="qs-ibtn qs-z" aria-label="تكبير الخريطة">
+        <svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+      </button>
+      <button id="qsRefresh" class="qs-ibtn qs-r" aria-label="تحديث الموقع">
+        <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/></svg>
+      </button>
+      <div class="qs-canvas" id="qsCanvas" aria-hidden="true">
+        <div class="qs-tiles" id="qsTiles"></div>
+        <svg class="qs-land" viewBox="0 0 320 150" preserveAspectRatio="none">
+          <g class="grid">
+            <path d="M0 26h320M0 58h320M0 90h320M0 122h320"/>
+            <path d="M34 0v150M88 0v150M142 0v150M196 0v150M250 0v150M304 0v150"/>
+          </g>
+          <g class="blocks">
+            <rect x="40" y="34" width="42" height="18"/><rect x="94" y="66" width="42" height="18"/>
+            <rect x="202" y="34" width="42" height="18"/><rect x="148" y="98" width="42" height="18"/>
+            <rect x="256" y="66" width="42" height="18"/>
+          </g>
+          <g class="main">
+            <path d="M-10 116C56 106 92 74 164 70s100-26 166-32"/>
+            <path d="M-10 74 330 44"/>
+          </g>
+        </svg>
+        <div class="qs-aim" id="qsAim">
+          <span class="qs-dash"></span>
+          <span class="qs-head"></span>
+        </div>
+        <span class="qs-me"></span>
+        <span class="qs-attr">© OpenStreetMap</span>
+      </div>
+    </div>
+
+    <div class="qs-tools">
+    <button id="qsSkin" class="qs-skin">
+      <svg viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 1 0 8.6 8.6c0-1-.2-2-.6-2.9a6.3 6.3 0 0 1-8-8 8.7 8.7 0 0 0 0 2.3z"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="14.2" cy="13.4" r="1.1"/><circle cx="10" cy="14.6" r="1.1"/></svg>
+      المظهر
+    </button>
+    <button id="qsCalib" class="qs-skin" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5h-5"/></svg>
+      إعادة معايرة
+    </button>
+    <div class="qs-ind">
+    <span class="qs-chip" id="qsDN">
+      <svg class="d-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6m10.2 10.2 1.6 1.6m0-13.4-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="d-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.6 8.6 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6z"/></svg>
+      <em id="qsDNText">نهار</em>
+    </span>
+    <span class="qs-chip qs-lvl" id="qsLvl"><i></i><em>المستوى</em></span>
+    </div>
+    </div>
+
+    <div class="qs-comp" id="qsComp">
+      <div class="qs-face">
+      <div class="qs-rose" id="qsRose">
+        <span class="qs-tk" id="qsTicks"></span>
+        <span class="qs-t n">N</span><span class="qs-t e">E</span><span class="qs-t s">S</span><span class="qs-t w">W</span>
+      </div>
+      <div class="qs-needle" id="qsNeedle"><i></i></div>
+      <span class="qs-hub"></span>
+      </div>
+      <span class="qs-badge"><svg viewBox="0 0 24 24"><path d="M12 3.1 20 7.2v9.6L12 21 4 16.8V7.2z"/><path d="M4 7.2 12 11.3l8-4.1"/><path d="M12 11.3V21"/><path d="M4 9.9l16 4.2"/></svg></span>
+    </div>
+
+    <div class="qs-nums" id="qsNums">
+      <div class="qs-cell"><b id="qsAngle">—</b><span>زاوية القبلة</span></div>
+      <div class="qs-cell"><b id="qsDist">—</b><span>المسافة من مكة</span></div>
+    </div>
+    <div class="qs-nos" id="qsNoSensor" hidden>
+      <p class="qs-nos-t">جهازك مفيش فيه بوصلة</p>
+      <p class="qs-nos-s">اتجاه القبلة والمسافة محسوبين من موقعك — الأرقام فوق.</p>
+      <a class="qs-mapbtn" id="qsMapBtn" href="https://www.google.com/maps/dir/?api=1&destination=21.4225,39.8262" target="_blank" rel="noopener">افتح الخريطة</a>
+    </div>
+    <p class="qs-hint" id="qsHint">بندوّر على حساس البوصلة…</p>
+    <button id="qsEnable" class="qs-enable" hidden>فعّل البوصلة</button>
+    <p class="qs-note" id="qsNote" hidden></p>
+  </div>
+</main>
+
+<!-- ==================== أدوات ==================== -->
+<main id="tabTools" class="tab" hidden>
+
+  <!-- متعقب الصلوات -->
+  <section class="tool" data-tool="tracker" hidden>
+    <div class="tool-head">
+      <h2>متعقب الصلوات</h2>
+      <em id="trkWeek">—</em>
+    </div>
+    <div class="trk-list" id="trkList"></div>
+    <p class="tool-note" id="trkNote">علّم كل صلاة: في وقتها · متأخرة · فايتة. بيتحفظ تلقائي.</p>
+  </section>
+
+  <!-- التسبيح -->
+  <section class="tool" data-tool="tasbih" hidden>
+    <div class="ts-card">
+      <button class="ts-nav ts-nav-prev" id="tsPrev" aria-label="الذكر السابق">
+        <svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <p class="ts-text" id="tsText">—</p>
+      <button class="ts-nav ts-nav-next" id="tsNext" aria-label="الذكر التالي">
+        <svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="ts-mid">
+      <div class="ts-num" id="tsNum"><b>0</b><small>/33</small></div>
+      <div class="ts-rounds" id="tsRounds">الجولات: ١</div>
+    </div>
+    <div class="ts-beads" id="tsBeads"></div>
+    <p class="ts-hint" id="tsHint">اضغط تعدّ · دوس مطوّل توقف الحركة</p>
+    <div class="ts-sheet" id="tsSheet" hidden>
+      <div class="ts-sheet-in">
+        <div class="ts-sh-head">
+          <button class="ts-sh-tab on" data-sh="beads">مسبحة</button>
+          <button class="ts-sh-tab" data-sh="button">الزر</button>
+          <button class="ts-sh-x" id="tsShClose" aria-label="إغلاق">×</button>
+        </div>
+        <div class="ts-sh-body" id="tsShBeads">
+          <div class="ts-bcard" data-beads="black">
+            <span class="ts-bprev"><i style="background:#2E2E2E"></i></span>
+            <b>مسبحة سوداء</b>
+            <button class="ts-use" data-use="black">استخدم</button>
+          </div>
+          <div class="ts-bcard" data-beads="green">
+            <span class="ts-bprev"><i style="background:#1E7F63"></i></span>
+            <b>مسبحة خضراء</b>
+            <button class="ts-use" data-use="green">استخدم</button>
+          </div>
+          <div class="ts-bcard" data-beads="white">
+            <span class="ts-bprev"><i style="background:#E8E1D2"></i></span>
+            <b>مسبحة بيضاء</b>
+            <button class="ts-use" data-use="white">استخدم</button>
+          </div>
+        </div>
+        <div class="ts-sh-body" id="tsShButton" hidden>
+          <div class="ts-bcard wide" data-beads="button">
+            <span class="ts-bprev"><i class="ts-bbtn">٣٣</i></span>
+            <b>عدّاد بزر كبير</b>
+            <button class="ts-use" data-use="button">استخدم</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ts-sheet" id="tsRoundsSheet" hidden>
+      <div class="ts-sheet-in">
+        <div class="ts-sh-head">
+          <b class="ts-sh-title">ضبط عدد الجولات</b>
+          <button class="ts-sh-x" id="tsRoundsClose" aria-label="إغلاق">×</button>
+        </div>
+        <div class="ts-sh-body">
+          <div class="ts-rounds-opts" id="tsRoundsOpts">
+            <button data-tgt="33">٣٣</button>
+            <button data-tgt="99">٩٩</button>
+            <button data-tgt="100">١٠٠</button>
+          </div>
+          <div class="ts-custom">
+            <input id="tsTgtInput" type="number" inputmode="numeric" min="1" max="9999" placeholder="عدد مخصّص">
+            <button id="tsTgtSave">تخصيص</button>
+          </div>
+          <button class="ts-save" id="tsAddOpen">أضف ذكر جديد</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ts-sheet" id="tsAddSheet" hidden>
+      <div class="ts-sheet-in">
+        <div class="ts-sh-head">
+          <b class="ts-sh-title">أضف ذكر</b>
+          <button class="ts-sh-x" id="tsAddClose" aria-label="إغلاق">×</button>
+        </div>
+        <div class="ts-sh-body col">
+          <input id="tsAddInput" type="text" placeholder="اكتب الذكر اللي عايزه" autocomplete="off">
+          <button class="ts-save" id="tsAddSave">أضف الذكر</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ts-actions">
+      <button class="ts-fab" id="tsStyleBtn" aria-label="شكل السبحة">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="9.4" cy="9.6" r="1.1"/><circle cx="14.2" cy="13.4" r="1.1"/><circle cx="10" cy="14.6" r="1.1"/></svg>
+      </button>
+      <button class="ts-fab" id="tsAddBtn" aria-label="أضف ذكر">
+        <svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.6 6.4 17.6 10.4"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- تقويم هجري -->
+  <section class="tool" data-tool="calendar" hidden>
+    <div class="cal-head">
+      <button class="cal-nav" id="calPrev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+      <b id="calTitle">—</b>
+      <button class="cal-nav" id="calNext" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-events" id="calEvents"></div>
+  </section>
+
+  <!-- أسماء الله الحسنى -->
+  <section class="tool" data-tool="names" hidden>
+    <div class="nm-grid" id="nmGrid"></div>
+  </section>
+
+  <!-- متعقب الصيام -->
+  <section class="tool" data-tool="fasting" hidden>
+    <div class="fst-top">
+      <div class="fst-box"><b id="fstQada">٠</b><span>يوم قضاء</span><em id="fstQadaNote">لسه ما سجّلتش</em></div>
+      <div class="fst-box"><b id="fstNafl">٠</b><span>يوم تطوع</span><em id="fstNaflNote">لسه ما سجّلتش</em></div>
+    </div>
+    <div class="fst-list" id="fstList"></div>
+    <p class="tool-note">علّم اليوم اللي صمته — بيتحفظ على الجهاز.</p>
+  </section>
+
+  <!-- الشهادة -->
+  <section class="tool" data-tool="shahada" hidden>
+    <div class="sh-card">
+      <span class="sh-orn" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h8M30 12h8"/><path d="M14 12c0-4 3-6 6-6s6 2 6 6-3 6-6 6-6-2-6-6z"/><circle cx="20" cy="12" r="1.6"/></svg></span>
+      <p class="sh-text">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p>
+      <span class="sh-div"></span>
+      <p class="sh-mean">معناها: لا معبود بحق إلا الله وحده، ومحمد ﷺ عبده ورسوله — كلمة يدخل بها العبد في الإسلام.</p>
+    </div>
+  </section>
+</main>
+
+<div id="offlineBar" class="offline" hidden>مفيش نت — النص شغال من الموبايل، والصوت لازم يكون اتسمع قبل كده</div>
+
+<div id="player" class="player" hidden>
+  <div class="pbar" id="pBar" hidden><i id="pFill"></i></div>
+  <div class="p-top">
+    <div class="pthumb" id="pThumb" aria-hidden="true"></div>
+    <div class="pinfo2">
+      <div id="pTitle">اضغط على أي آية عشان تسمعها</div>
+      <div class="pmeta">
+        <span id="pElapsed">٠:٠٠</span><span id="pDur"></span>
+        <span class="pdot" id="pDot" hidden>·</span>
+        <span id="pSub"></span>
+      </div>
+    </div>
+    <button id="pClose" class="pico pclose" aria-label="إغلاق المشغل">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m7 7 10 10M17 7 7 17"/></svg>
+    </button>
+  </div>
+  <div class="p-ctrl">
+    <button id="pSleep" class="pico" aria-label="مؤقت النوم">
+      <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12.6" r="7.6"/><path d="M12 9v4l2.6 1.8"/></svg>
+    </button>
+    <button id="pPrev" class="pico" aria-label="السابق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M17.5 6.4v11.2L9 12z"/><path d="M6.5 6v12"/></svg>
+    </button>
+    <button id="playBtn" class="play" aria-label="تشغيل">
+      <svg viewBox="0 0 24 24" class="ic ic-play"><path d="M8.5 5.6v12.8L19 12z"/></svg>
+      <svg viewBox="0 0 24 24" class="ic ic-pause"><path d="M9.5 5.5v13M14.5 5.5v13"/></svg>
+    </button>
+    <button id="pNext" class="pico" aria-label="التالي">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M6.5 6.4v11.2L15 12z"/><path d="M17.5 6v12"/></svg>
+    </button>
+    <button id="pFav" class="pico" aria-label="مفضلة التلاوة">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 20s-7.2-4.6-7.2-9.4A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.2 2.9C19.2 15.4 12 20 12 20z"/></svg>
+    </button>
+  </div>
+  <div class="p-extra">
+    <button id="pSpeed" class="p-chip">1.0x</button>
+    <button id="memBtn" class="p-chip">تكرار</button>
+    <button id="pPanelBtn" class="p-chip">إعدادات</button>
+  </div>
+  <div class="p-sleep" id="pSleepMenu" hidden>
+    <button data-sleep="5">٥ د</button>
+    <button data-sleep="10">١٠ د</button>
+    <button data-sleep="15">١٥ د</button>
+    <button data-sleep="30">٣٠ د</button>
+    <button data-sleep="60">ساعة</button>
+    <button data-sleep="0">إلغاء</button>
+  </div>
+</div>
+
+<nav id="bottomNav">
+  <button data-tab="moshaf" class="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.8A2.3 2.3 0 0 1 7.3 3.5H19v14.2H7.3A2.3 2.3 0 0 0 5 20z"/><path d="M5 5.8v14.2"/><path d="M9 8h6"/></svg>
+    <span>المصحف</span>
+  </button>
+  <button data-tab="adhkar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2l1.7 4.9 4.9 1.7-4.9 1.7L12 17.4l-1.7-4.9L5.4 10.8l4.9-1.7z"/><circle cx="18.6" cy="18.4" r="1.2"/></svg>
+    <span>الأذكار</span>
+  </button>
+  <button data-tab="prayer">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A6.9 6.9 0 0 1 12 3.2z"/><path d="M15.5 8.5 14 12l-3.5 1.5L12 10z"/></svg>
+    <span>المواقيت</span>
+  </button>
+  <button data-tab="qibla">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/></svg>
+    <span>القبلة</span>
+  </button>
+</nav>
+
+<div id="backdrop" class="backdrop" hidden></div>
+
+<section id="juzSheet" class="sheet" hidden aria-label="الانتقال إلى جزء">
+  <div class="sheet-head">
+    <strong>الأجزاء</strong>
+    <button id="juzClose" class="icon-btn" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="juzGrid" class="juz-grid"></div>
+</section>
+
+<section id="reciterSheet" class="sheet" hidden aria-label="اختيار القارئ">
+  <div class="sheet-head">
+    <strong>اختر القارئ</strong>
+    <button id="reciterClose" class="icon-btn" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="reciterList" class="reciter-list"></div>
+</section>
+
+<section id="adhanSheet" class="sheet" hidden aria-label="اختيار صوت الأذان">
+  <div class="sheet-head">
+    <strong>اختر صوت الأذان</strong>
+    <button id="adhanClose" class="icon-btn" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="adhanList" class="reciter-list"></div>
+  <p class="hint">تسجيلات المؤذنين المعروفين تُفتح على مصدرها الرسمي لأنها محفوظة الحقوق، والباقي مرخّص للاستخدام (الملك العام أو Creative Commons) وبيشتغل جوه التطبيق.</p>
+</section>
+
+<section id="pSheet" class="sheet" hidden aria-label="إعدادات المشغل">
+  <div class="sheet-head">
+    <strong>المشغل</strong>
+    <button id="pSheetClose" class="icon-btn" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="psheet">
+    <div class="pcard">
+      <div class="pcard-h">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8.4" r="3.2"/><path d="M5.5 19c.6-3.2 3.2-4.8 6.5-4.8s5.9 1.6 6.5 4.8"/></svg>
+        <span>القارئ</span>
+      </div>
+      <button id="pOpenReciters" class="pwide">كل القرّاء · أحد عشر قارئًا</button>
+    </div>
+    <div class="pcard">
+      <div class="pcard-h">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3.1 1.9"/></svg>
+        <span>مؤقت النوم</span>
+      </div>
+      <div class="pchips" id="sleepSeg">
+        <button data-min="15">١٥ دقيقة</button>
+        <button data-min="30">٣٠ دقيقة</button>
+        <button data-min="60">٦٠ دقيقة</button>
+        <button data-min="0" class="on">إلغاء</button>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-h">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M5 16.5a9 9 0 1 1 14 0"/><path d="m12 13.5 3.5-4"/></svg>
+        <span>سرعة القراءة</span>
+      </div>
+      <div class="pchips" id="speedSeg">
+        <button data-speed="0.75">٠٫٧٥×</button>
+        <button data-speed="1" class="on">١×</button>
+        <button data-speed="1.25">١٫٢٥×</button>
+        <button data-speed="1.5">١٫٥×</button>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-h">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4.5 9.5h11a3 3 0 1 0-3-3"/><path d="M19.5 14.5h-11a3 3 0 1 0 3 3"/></svg>
+        <span>تكرار الآية</span>
+      </div>
+      <div class="pchips" id="repSeg">
+        <button data-rep="1" class="on">مرة</button>
+        <button data-rep="2">٢</button>
+        <button data-rep="3">٣</button>
+        <button data-rep="5">٥</button>
+        <button data-rep="0">دايم</button>
+      </div>
+    </div>
+    <p class="hint">المؤقت بيقفل الصوت لوحده في الآخر، والسرعة والتكرار بيتحفظوا على الجهاز.</p>
+  </div>
+</section>
+
+<section id="sheet" class="sheet" hidden aria-label="الحفظ والتلاوة">
+  <div class="sheet-head">
+    <strong>الحفظ والتلاوة</strong>
+    <button id="sheetClose" class="icon-btn" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" class="ic"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="field">
+      <span class="lbl">القارئ</span>
+      <select id="reciterSel"></select>
+    </div>
+    <div class="field">
+      <span class="lbl">النطاق</span>
+      <div class="seg" id="rangeSeg">
+        <button data-range="page" class="on">الصفحة</button>
+        <button data-range="surah">السورة</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">تكرار كل آية</span>
+      <div class="stepper" data-for="ayahRep"><button data-step="-1">−</button><output id="oAyahRep">3</output><button data-step="1">+</button></div>
+    </div>
+    <div class="field">
+      <span class="lbl">تكرار النطاق</span>
+      <div class="stepper" data-for="rangeRep"><button data-step="-1">−</button><output id="oRangeRep">2</output><button data-step="1">+</button></div>
+    </div>
+    <div class="field">
+      <span class="lbl">فاصل (ثانية)</span>
+      <div class="stepper" data-for="gap"><button data-step="-1">−</button><output id="oGap">1</output><button data-step="1">+</button></div>
+    </div>
+    <div class="field">
+      <span class="lbl">تظليل التلاوة</span>
+      <div class="seg" id="hlSeg">
+        <button data-hl="word" class="on">كلمة بكلمة</button>
+        <button data-hl="ayah">الآية</button>
+        <button data-hl="off">بدون</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="lbl">إخفاء النص</span>
+      <button id="blindToggle" class="switch" aria-pressed="false">النص ظاهر</button>
+    </div>
+    <div class="field">
+      <span class="lbl">حجم الخط</span>
+      <div class="stepper"><button id="fontMinus">−</button><output id="oFont">٠</output><button id="fontPlus">+</button></div>
+    </div>
+    <button id="startMem" class="primary">ابدأ الحفظ بالتكرار</button>
+    <button id="playSurah" class="secondary">اسمع السورة كاملة</button>
+    <p class="hint">الحفظ: يقرأ الآية، يعيدها، وبعدين ينتقل للي بعدها. لما يخلص النطاق يبدأ من الأول لو اخترت أكتر من دورة.</p>
+  </div>
+</section>
+
+<script src="./adhan.umd.min.js?v=102"></script>
+<script src="./data.155.js"></script>
+<script src="./duas.155.js"></script>
+<script src="./adhkar.155.js"></script>
+<script src="./adhan_tracks.155.js"></script>
+
+<div id="welcome" class="welcome" hidden role="status" aria-live="polite">
+  <div class="wc-card">
+    <span class="wc-frame"></span>
+    <svg class="wc-corner c1" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 26C2 12.7 12.7 2 26 2"/><path d="M9 26C9 16.6 16.6 9 26 9"/><path d="M2 40c0-6 4-10 10-11"/></svg>
+    <svg class="wc-corner c2" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 26C2 12.7 12.7 2 26 2"/><path d="M9 26C9 16.6 16.6 9 26 9"/><path d="M2 40c0-6 4-10 10-11"/></svg>
+    <svg class="wc-corner c3" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 26C2 12.7 12.7 2 26 2"/><path d="M9 26C9 16.6 16.6 9 26 9"/><path d="M2 40c0-6 4-10 10-11"/></svg>
+    <svg class="wc-corner c4" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 26C2 12.7 12.7 2 26 2"/><path d="M9 26C9 16.6 16.6 9 26 9"/><path d="M2 40c0-6 4-10 10-11"/></svg>
+    <span class="wc-orn">
+      <svg viewBox="0 0 40 24" aria-hidden="true">
+        <path d="M2 12h8M30 12h8"/>
+        <path d="M14 12c0-4 3-6 6-6s6 2 6 6-3 6-6 6-6-2-6-6z"/>
+        <circle cx="20" cy="12" r="1.6"/>
+      </svg>
+    </span>
+    <b class="wc-main">اللهم صلِّ على محمد</b>
+    <span class="wc-div"><i></i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1l1.6 3.4L11 6 7.6 7.6 6 11 4.4 7.6 1 6l3.4-1.6z"/></svg><i></i></span>
+    <em class="wc-sub">صلّى الله عليه وسلّم</em>
+    <a class="wc-btn" id="wcJoin" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 4.3 2.9 11.4c-1 .4-1 1.6.1 1.9l4.4 1.3 1.7 5.1c.3.9 1.4 1.1 2 .4l2.4-2.5 4.3 3.2c.8.6 1.9.2 2.1-.8l3-14.2c.2-1-.8-1.8-1.7-1.5z"/><path d="M8.6 14.2 17.4 7l-6.9 8.4-.3 3.1"/></svg>
+      انضم لجروب التحديثات
+    </a>
+    <span class="wc-shine"></span>
+  </div>
+</div>
+
+<script src="./app.155.js"></script>
+<script src="./adhkar-ui.155.js"></script>
+<script src="./home.155.js"></script>
+<script src="./tools.155.js"></script>
+</body>
+</html>
