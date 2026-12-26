@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0A4A37">
+<title>إحصاءات</title>
+<link rel="icon" href="../icons/favicon.ico">
+<style>
+  :root{--bg:#F8F4EA;--paper:#FFFDF8;--ink:#14231D;--muted:#6C7B72;--emerald:#0A4A37;--gold:#AE8339;--line:#E7DFCE}
+  @media (prefers-color-scheme:dark){:root{--bg:#071310;--paper:#0E1F19;--ink:#E9F1EC;--muted:#8CA39A;--emerald:#4FB08D;--gold:#D3B072;--line:#1D332B}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:420px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+  h1{font-size:16px;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--muted);font-size:11.5px;margin:0 0 16px}
+  .row{display:flex;align-items:baseline;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:none}
+  .k{font-size:13px;color:var(--muted)}
+  .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .v.loading{opacity:.35}
+  .st{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:10.5px}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-end:5px}
+  button{font:inherit;background:none;border:0;color:var(--gold);font-size:11px;font-weight:700;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>إحصاءات الموقع</h1>
+  <p class="sub">أرقام مجمّعة فقط — من غير أي تتبع شخصي</p>
+
+  <div class="row"><span class="k">الزيارات كلها</span><span class="v loading" id="visits">…</span></div>
+  <div class="row"><span class="k">زوار جدد</span><span class="v loading" id="newv">…</span></div>
+  <div class="row"><span class="k">زيارات متكررة</span><span class="v loading" id="repeat">…</span></div>
+  <div class="row"><span class="k">عدد التحميلات</span><span class="v loading" id="dls">…</span></div>
+
+  <div class="st"><span><span class="dot"></span><span id="ts">بيتحدّث…</span></span><button id="again" type="button">تحديث</button></div>
+</div>
+<script>
+(function () {
+  var NS = 'elmoshaf.surge.sh', API = 'https://abacus.jasoncameron.dev';
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; })
+      .replace(/\B(?=(?:[٠-٩]{3})+(?![٠-٩]))/g, '٬');
+  }
+  function get(key) {
+    return fetch(API + '/get/' + NS + '/' + key, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && typeof j.value === 'number') ? j.value : 0; })
+      .catch(function () { return null; });
+  }
+  function set(id, v) {
+    var el = document.getElementById(id);
+    el.classList.remove('loading');
+    el.textContent = (v === null) ? '—' : ar(v);
+  }
+  function load() {
+    var ts = document.getElementById('ts');
+    ts.textContent = 'بيتحدّث…';
+    Promise.all([get('visits'), get('newvisitors'), get('dl-v3')]).then(function (r) {
+      var visits = r[0] === null ? 0 : r[0];
+      var newv = r[1] === null ? 0 : r[1];
+      var dls = r[2] === null ? 0 : r[2];
+      set('visits', visits);
+      set('newv', newv);
+      set('repeat', Math.max(0, visits - newv));
+      set('dls', dls);
+      var d = new Date();
+      ts.textContent = 'آخر تحديث ' + ar(d.getHours()) + ':' + ('0' + d.getMinutes()).slice(-2);
+    });
+  }
+  document.getElementById('again').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
